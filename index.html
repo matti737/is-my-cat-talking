@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Is My Cat Talking</title>
+  <meta name="theme-color" content="#2B2D42">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <h1>Is My Cat Talking</h1>
+  </header>
+
+  <main>
+    <!-- RECORD -->
+    <section id="tab-record" class="tab" data-tab="record">
+      <div class="record-area">
+        <p id="record-hint" class="hint">Turn on the mic, then tap the big button right <em>after</em> she meows. It keeps the last 4 seconds.</p>
+
+        <div class="meter-wrap">
+          <div id="level" class="level"></div>
+          <button id="btn-record" class="big-button off" type="button">
+            <span class="big-label">Turn on mic</span>
+          </button>
+        </div>
+
+        <p id="record-status" class="status" aria-live="polite"></p>
+        <button id="btn-mic-off" class="link-button" type="button" hidden>Turn mic off</button>
+        <p id="today-count" class="muted"></p>
+      </div>
+    </section>
+
+    <!-- CLIPS -->
+    <section id="tab-clips" class="tab" data-tab="clips" hidden>
+      <div class="card">
+        <h2>Progress towards 20 clips each</h2>
+        <ul id="progress" class="progress-list"></ul>
+      </div>
+
+      <div id="filters" class="chips filter-chips" role="group" aria-label="Filter clips"></div>
+      <ul id="clip-list" class="clip-list"></ul>
+      <p id="clips-empty" class="muted center" hidden>No clips yet. Record one on the Record tab.</p>
+
+      <div class="card">
+        <h2>Backup</h2>
+        <p id="backup-status" class="muted"></p>
+        <div class="row">
+          <button id="btn-export" class="button" type="button">Save backup file</button>
+          <button id="btn-share" class="button secondary" type="button" hidden>Share backup…</button>
+        </div>
+        <div class="row">
+          <label class="button secondary file-button">
+            Import backup…
+            <input id="file-import" type="file" accept=".zip,application/zip">
+          </label>
+        </div>
+        <p id="storage-status" class="muted small"></p>
+      </div>
+    </section>
+
+    <!-- PATTERNS -->
+    <section id="tab-patterns" class="tab" data-tab="patterns" hidden>
+      <div class="card">
+        <h2>Patterns</h2>
+        <p>This is where the app will train a small sound model on her clips, right here on the phone, and show which needs it can tell apart and which it mixes up.</p>
+        <p>That part gets built while the clips pile up. For now, collect: about 20 clips per need is a good first target.</p>
+        <ul id="readiness" class="progress-list"></ul>
+      </div>
+      <div class="card">
+        <h2>What to expect</h2>
+        <p>There is no universal cat language. Whatever the model learns is personal to her. A realistic best case is telling 2 to 4 needs apart. If two needs keep getting confused, that is an answer too, and they can be merged.</p>
+        <p class="muted small">This app gives no health or behaviour advice. A sudden change in how she meows is a question for the vet.</p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabbar" aria-label="Sections">
+    <button type="button" data-goto="record" class="active">Record</button>
+    <button type="button" data-goto="clips">Clips</button>
+    <button type="button" data-goto="patterns">Patterns</button>
+  </nav>
+
+  <!-- LABEL SHEET -->
+  <dialog id="sheet" class="sheet">
+    <form method="dialog" id="sheet-form">
+      <div class="sheet-head">
+        <h2 id="sheet-title">What did she want?</h2>
+        <button type="button" id="sheet-play" class="round-button" aria-label="Play clip">▶</button>
+      </div>
+      <p id="sheet-when" class="muted small"></p>
+
+      <div id="need-buttons" class="need-grid" role="radiogroup" aria-label="Need"></div>
+
+      <label class="toggle">
+        <input type="checkbox" id="greeting">
+        <span>Greeting: you just came home</span>
+      </label>
+
+      <h3>What happened next? <span class="muted small">(optional)</span></h3>
+      <div id="next-buttons" class="chips" role="radiogroup" aria-label="What happened next"></div>
+
+      <div class="sheet-actions">
+        <button type="button" id="sheet-delete" class="link-button danger">Delete clip</button>
+        <span class="spacer"></span>
+        <button type="button" id="sheet-later" class="button secondary">Later</button>
+        <button type="button" id="sheet-save" class="button">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>

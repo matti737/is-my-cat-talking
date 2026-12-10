@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#F4A259"/>
+  <!-- ears -->
+  <polygon points="150,250 166,124 246,206" fill="#2B2D42"/>
+  <polygon points="362,250 346,124 266,206" fill="#2B2D42"/>
+  <!-- head -->
+  <ellipse cx="256" cy="292" rx="126" ry="106" fill="#2B2D42"/>
+  <!-- eyes -->
+  <ellipse cx="208" cy="280" rx="16" ry="22" fill="#F7D488"/>
+  <ellipse cx="304" cy="280" rx="16" ry="22" fill="#F7D488"/>
+  <ellipse cx="208" cy="282" rx="5" ry="16" fill="#2B2D42"/>
+  <ellipse cx="304" cy="282" rx="5" ry="16" fill="#2B2D42"/>
+  <!-- nose -->
+  <polygon points="246,318 266,318 256,330" fill="#F28482"/>
+  <!-- speech bubble -->
+  <circle cx="366" cy="150" r="52" fill="#FFFFFF"/>
+  <polygon points="330,180 316,214 352,192" fill="#FFFFFF"/>
+  <circle cx="342" cy="150" r="8" fill="#2B2D42"/>
+  <circle cx="366" cy="150" r="8" fill="#2B2D42"/>
+  <circle cx="390" cy="150" r="8" fill="#2B2D42"/>
+</svg>
