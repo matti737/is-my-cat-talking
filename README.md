@@ -44,7 +44,7 @@ Doesn't:
 ## Open questions
 
 - Time-of-day view (meows per hour) in the Clips tab: nice to have, not required.
-- How the app is served to the phone so it installs as a PWA (needs https). Recommendation from step 1: GitHub Pages. A claude.ai artifact runs inside claude.ai's page, which doesn't give it its own home-screen install or a dependable microphone, so it doesn't fit. On a free GitHub account Pages needs a public repository: the code is public, the clips never leave the phone.
+- Decided 2026-12-10: the app is served from GitHub Pages (needs https to install and use the mic). A claude.ai artifact runs inside claude.ai's page, which doesn't give it its own home-screen install or a dependable microphone, so it doesn't fit. On a free GitHub account Pages needs a public repository: the code is public, the clips never leave the phone.
 
 ## Working on it
 
